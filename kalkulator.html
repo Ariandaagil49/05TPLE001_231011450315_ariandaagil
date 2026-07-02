@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator — Panel Presisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sytle.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="calculator">
+    <div class="brand-row">
+      <span class="brand">Panel · Kalkulator</span>
+      <button class="history-toggle" id="historyToggle" aria-label="Buka histori">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        Histori
+      </button>
+    </div>
+
+    <div class="display">
+      <div class="display-expr" id="exprLine">&nbsp;</div>
+      <div class="display-current" id="currentLine">0</div>
+    </div>
+
+    <div class="keys-basic-top">
+      <button class="key fn clear" data-action="clear-entry">C</button>
+      <button class="key fn" data-action="backspace">⌫</button>
+      <button class="key fn clear all" data-action="clear-all">AC</button>
+    </div>
+
+    <button class="more-toggle" id="moreToggle" type="button">
+      <span>Fungsi lain (√, x², 1/x, xʸ, %, ±)</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+
+    <div class="keys-fn" id="keysFn">
+      <button class="key fn" data-action="sqrt">√x</button>
+      <button class="key fn" data-action="square">x²</button>
+      <button class="key fn" data-action="reciprocal">1/x</button>
+      <button class="key fn" data-op="^">xʸ</button>
+      <button class="key fn" data-action="percent">%</button>
+      <button class="key fn" data-action="negate">±</button>
+    </div>
+
+    <div class="keys">
+      <button class="key" data-num="7">7</button>
+      <button class="key" data-num="8">8</button>
+      <button class="key" data-num="9">9</button>
+      <button class="key op" data-op="÷">÷</button>
+
+      <button class="key" data-num="4">4</button>
+      <button class="key" data-num="5">5</button>
+      <button class="key" data-num="6">6</button>
+      <button class="key op" data-op="×">×</button>
+
+      <button class="key" data-num="1">1</button>
+      <button class="key" data-num="2">2</button>
+      <button class="key" data-num="3">3</button>
+      <button class="key op" data-op="−">−</button>
+
+      <button class="key zero" data-num="0">0</button>
+      <button class="key" data-action="decimal">.</button>
+      <button class="key op" data-op="+">+</button>
+
+      <button class="key equals" data-action="equals">=</button>
+    </div>
+  </div>
+
+  <div class="tape-wrap" id="tapeWrap">
+    <div class="tape">
+      <div class="tape-head">
+        <span class="tape-title">Histori</span>
+        <div style="display:flex; align-items:center; gap:4px;">
+          <button class="tape-clear-all" id="clearHistoryAll">Hapus + Reset</button>
+          <button class="tape-close" id="tapeClose" aria-label="Tutup histori">✕</button>
+        </div>
+      </div>
+      <div class="tape-list" id="tapeList">
+        <div class="tape-empty" id="tapeEmpty">Belum ada perhitungan.<br>Hasil akan tercetak di sini.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="logika.js"></script>
+</body>
+</html>
